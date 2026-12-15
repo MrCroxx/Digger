@@ -128,6 +128,11 @@ cat > "$CONTENTS_DIR/Info.plist" <<EOF
   <string>13.0</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsArbitraryLoads</key>
+    <true/>
+  </dict>
 </dict>
 </plist>
 EOF

@@ -14,6 +14,7 @@ def verify_app(app):
         subprocess.run(['/usr/bin/ditto', str(app), str(moved)], check=True)
         with (moved / 'Contents/Info.plist').open('rb') as file:
             info = plistlib.load(file)
+        assert info.get('NSAppTransportSecurity', {}).get('NSAllowsArbitraryLoads') is True, 'ATS must allow arbitrary HTTP loads'
         resources = moved / 'Contents/Resources'
         icon_name = info['CFBundleIconFile']
         assert Path(icon_name).name == icon_name
